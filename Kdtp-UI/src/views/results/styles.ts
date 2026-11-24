@@ -1,3 +1,4 @@
+import {DsColor} from "../../ds/color.ts";
 
 const container = {
     width: '100%',
@@ -35,12 +36,20 @@ const tag = {
     height: "40px",
 };
 
+const tagNumber = {
+    width: "60px",
+    height: "60px",
+    boxShadow: `0px 0px 0px 0px ${DsColor.Black}`,
+    transform: "rotate(0deg)",
+}
+
 export default {
     container,
     wrapper,
     panel,
     tag,
     title,
+    tagNumber,
 }
 
 

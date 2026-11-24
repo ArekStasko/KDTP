@@ -8,11 +8,12 @@ import {Avatar} from "../../ds/components/avatar/Avatar.tsx";
 import {avatars} from "../../ds/avatars/avatars.ts";
 import {useEffect, useRef} from "react";
 import confetti from "canvas-confetti";
+import {Tag} from "../../ds/components/tag/Tag.tsx";
 
 const colors = [
     DsColor.HotPink,
     DsColor.LimeGreen,
-    DsColor.ElectricYellow,
+    DsColor.HotPink,
     DsColor.Orange,
     DsColor.Purple,
     DsColor.Cyan,
@@ -81,11 +82,19 @@ const Results = () => {
                     key={index}
                     sx={styles.panel}
                     color={colors[index]}
-                    backgroundColor={DsColor.White}
+                    backgroundColor={index === 0 ? DsColor.ElectricYellow : DsColor.White}
                 >
+                    <Tag
+                     color={index === 0 ? DsColor.ElectricYellow : colors[index]}
+                     sx={styles.tagNumber}
+                    >
+                        <Typography variant="h5">
+                            {index + 1}
+                        </Typography>
+                    </Tag>
                             <Avatar
                                 src={avatars[index]}
-                                color={colors[index]}
+                                color={index === 0 ? DsColor.ElectricYellow : colors[index]}
                                 borderColor={borderColors[index]}
                             />
                     <Typography>
