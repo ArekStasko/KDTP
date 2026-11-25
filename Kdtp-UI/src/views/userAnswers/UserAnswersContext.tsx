@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import {Box} from "@mui/material";
 import {useGetPlayersQuery, useGetQuestionsSetQuery} from "../../api/RTK/Game.ts";
 import { useEffect, useState } from "react";
 import type { QuestionSet } from "../../api/models/QuestionSet.ts";
@@ -6,6 +6,8 @@ import { UserAnswers } from "./userAnswers.tsx";
 import styles from "./styles.ts";
 import {useEvent} from "../../common/eventContext/eventContext.tsx";
 import {LoadingScreen} from "../../common/loadingScreen/LoadingScreen.tsx";
+import {Logo} from "../../common/logo/Logo.tsx";
+import {GamesCompleted} from "./gameCompleted/GameCompleted.tsx";
 
 const UserAnswersContext = () => {
   const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } = useEvent();
@@ -46,10 +48,16 @@ const UserAnswersContext = () => {
 
   return (
     <Box sx={styles.container}>
+      <Box sx={styles.logoWrapper}>
+        <Logo sx={styles.logo} />
+      </Box>
+      <Box sx={styles.answersContainer}>
       {
         <LoadingScreen isLoading={isLoading} />
       }
       {(!gameCompleted && currentQuestion && !isLoading) && <UserAnswers questionSet={currentQuestion} />}
+        {gameCompleted && <GamesCompleted />}
+      </Box>
     </Box>
   );
 };

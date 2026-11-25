@@ -1,13 +1,21 @@
 import {Animations} from "../../ds/animations/animations.ts";
+import {DsColor} from "../../ds/color.ts";
 
 const container = {
+  display: 'flex',
+  flexDirection: 'column',
+  width: '100%',
+  height: '90%',
+};
+
+const questionsContainer = {
   width: "100%",
   height: "100%",
   display: "flex",
   alignItems: "flex-start",
   justifyContent: "center",
-  pt: 40,
-};
+  pt: 10,
+}
 
 const wrapper = {
   width: "100%",
@@ -104,6 +112,38 @@ const score = {
   right: -10,
 }
 
+const logoWrapper = {
+  display: 'flex',
+  flexDirection: "column",
+  justifyContent: "space-evenly",
+  alignItems: "center",
+}
+
+const logoPanel = {
+  width: "fit-content",
+  color: DsColor.White,
+  borderRadius: '10px',
+  transform: "rotate(-3deg)",
+  transformOrigin: "center center",
+  willChange: "transform",
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+  },
+}
+
+const logo = {
+  display: "block",
+  width: "100%",
+  maxWidth: "450px",
+  height: "auto",
+  objectFit: "contain",
+  transformOrigin: "center center",
+  animation: Animations.logoPulseRotate,
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+  },
+}
+
 export default {
   container,
   questionBox,
@@ -117,5 +157,9 @@ export default {
   usersChip,
   userChip,
   avatar,
-  score
+  score,
+  logoWrapper,
+  logoPanel,
+  logo,
+  questionsContainer
 };

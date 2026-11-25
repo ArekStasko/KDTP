@@ -43,7 +43,7 @@ const userCreatedPanel = {
   alignItems: "center",
   justifyContent: "space-around",
   width: "90%",
-  height: "100%",
+  height: "90%",
 };
 
 const input = {

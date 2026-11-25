@@ -13,6 +13,7 @@ import {Pin} from "../../ds/components/pin/Pin.tsx";
 import {useEvent} from "../../common/eventContext/eventContext.tsx";
 import {LoadingScreen} from "../../common/loadingScreen/LoadingScreen.tsx";
 import Results from "../results/Results.tsx";
+import {Logo} from "../../common/logo/Logo.tsx";
 
 const colors = [
   DsColor.HotPink,
@@ -121,6 +122,15 @@ const QuestionsContext = () => {
 
   return (
     <Box sx={styles.container}>
+      <Box sx={styles.logoWrapper}>
+        <Logo sx={styles.logo} />
+        <Panel sx={styles.logoPanel} color={DsColor.Black} backgroundColor={DsColor.HotPink}>
+          <Typography>
+            KTORY DEBIL TO POWIEDZIAL
+          </Typography>
+        </Panel>
+      </Box>
+      <Box sx={styles.questionsContainer}>
       {
         <LoadingScreen isLoading={isLoading} />
       }
@@ -141,6 +151,7 @@ const QuestionsContext = () => {
       {
         gameCompleted && <Results />
       }
+      </Box>
     </Box>
   );
 };
