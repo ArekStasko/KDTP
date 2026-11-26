@@ -1,19 +1,22 @@
-import {Box, Typography} from "@mui/material";
-import {useGetPlayersQuery, useGetQuestionsSetQuery,} from "../../api/RTK/Game.ts";
-import {useEffect, useMemo, useState} from "react";
-import type {QuestionSet} from "../../api/models/QuestionSet.ts";
-import {Question} from "./Question.tsx";
+import { Box, Typography } from "@mui/material";
+import {
+  useGetPlayersQuery,
+  useGetQuestionsSetQuery,
+} from "../../api/RTK/Game.ts";
+import { useEffect, useMemo, useState } from "react";
+import type { QuestionSet } from "../../api/models/QuestionSet.ts";
+import { Question } from "./Question.tsx";
 import styles from "./styles.ts";
-import {DsColor} from "../../ds/color.ts";
-import {Chip} from "../../ds/components/chip/Chip.tsx";
-import {Panel} from "../../ds/components/panel/Panel.tsx";
-import {Avatar} from "../../ds/components/avatar/Avatar.tsx";
-import {avatars} from "../../ds/avatars/avatars.ts";
-import {Pin} from "../../ds/components/pin/Pin.tsx";
-import {useEvent} from "../../common/eventContext/eventContext.tsx";
-import {LoadingScreen} from "../../common/loadingScreen/LoadingScreen.tsx";
+import { DsColor } from "../../ds/color.ts";
+import { Chip } from "../../ds/components/chip/Chip.tsx";
+import { Panel } from "../../ds/components/panel/Panel.tsx";
+import { Avatar } from "../../ds/components/avatar/Avatar.tsx";
+import { avatars } from "../../ds/avatars/avatars.ts";
+import { Pin } from "../../ds/components/pin/Pin.tsx";
+import { useEvent } from "../../common/eventContext/eventContext.tsx";
+import { LoadingScreen } from "../../common/loadingScreen/LoadingScreen.tsx";
 import Results from "../results/Results.tsx";
-import {Logo} from "../../common/logo/Logo.tsx";
+import { Logo } from "../../common/logo/Logo.tsx";
 
 const colors = [
   DsColor.HotPink,
@@ -34,7 +37,12 @@ const borderColors = [
 ];
 
 const QuestionsContext = () => {
-  const { roundCompleted, submittedPlayers, clearSubmittedPlayers, clearRoundCompleted } = useEvent();
+  const {
+    roundCompleted,
+    submittedPlayers,
+    clearSubmittedPlayers,
+    clearRoundCompleted,
+  } = useEvent();
   const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
   const { data: players, refetch } = useGetPlayersQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
@@ -44,7 +52,7 @@ const QuestionsContext = () => {
   );
 
   useEffect(() => {
-    if(gameCompleted) refetch();
+    if (gameCompleted) refetch();
   }, [gameCompleted]);
 
   useEffect(() => {
@@ -55,13 +63,20 @@ const QuestionsContext = () => {
   }, [questionsSet]);
 
   useEffect(() => {
-    if(!questionsSet || !currentQuestion || !players || roundCompleted.length !== players.length) return;
-    const currentQuestionIndex = questionsSet.findIndex(q => q.question.id === currentQuestion.question.id);
-    if(currentQuestionIndex == questionsSet.length-1)
-    {
+    if (
+      !questionsSet ||
+      !currentQuestion ||
+      !players ||
+      roundCompleted.length !== players.length
+    )
+      return;
+    const currentQuestionIndex = questionsSet.findIndex(
+      (q) => q.question.id === currentQuestion.question.id,
+    );
+    if (currentQuestionIndex == questionsSet.length - 1) {
       setTimeout(() => {
         setDisplayScore(true);
-      }, 1000)
+      }, 1000);
 
       setTimeout(() => {
         setGameCompleted(true);
@@ -70,12 +85,12 @@ const QuestionsContext = () => {
     }
     setTimeout(() => {
       setDisplayScore(true);
-    }, 1000)
+    }, 1000);
     setTimeout(() => {
       clearSubmittedPlayers();
       clearRoundCompleted();
       setDisplayScore(false);
-      setCurrentQuestion(questionsSet[currentQuestionIndex+1]);
+      setCurrentQuestion(questionsSet[currentQuestionIndex + 1]);
     }, 5000);
   }, [roundCompleted]);
 
@@ -86,14 +101,24 @@ const QuestionsContext = () => {
       <>
         <Typography variant="h6">GLOSOWANIE</Typography>
         <Box sx={styles.usersCount}>
-          <Typography>{submittedCount}/{players?.length} ZAGLOSOWALO</Typography>
+          <Typography>
+            {submittedCount}/{players?.length} ZAGLOSOWALO
+          </Typography>
         </Box>
         <Box sx={styles.usersChip}>
           {players?.map((p, index) => (
             <Chip
               sx={styles.userChip}
-              color={(submittedPlayers.includes(p.id) || roundCompleted.length !== 0 ) ? DsColor.TagCyanBackground : DsColor.TagGrayBackground}
-              borderColor={(submittedPlayers.includes(p.id) || roundCompleted.length !== 0 ) ? DsColor.LimeGreen : DsColor.TagGrayBorder}
+              color={
+                submittedPlayers.includes(p.id) || roundCompleted.length !== 0
+                  ? DsColor.TagCyanBackground
+                  : DsColor.TagGrayBackground
+              }
+              borderColor={
+                submittedPlayers.includes(p.id) || roundCompleted.length !== 0
+                  ? DsColor.LimeGreen
+                  : DsColor.TagGrayBorder
+              }
             >
               <Avatar
                 src={avatars[index]}
@@ -102,17 +127,24 @@ const QuestionsContext = () => {
                 sx={styles.avatar}
               />
               <Typography>{p.username}</Typography>
-              <Pin color={(submittedPlayers.includes(p.id) || roundCompleted.length !== 0 ) ? DsColor.LimeGreen : DsColor.TagGrayBorder} />
-              {
-                  displayScore && roundCompleted && (
-                      <Chip sx={styles.score} color={DsColor.LimeGreen} borderColor={DsColor.Black}>
-                        <Typography>
-                          +
-                          {roundCompleted.find(s => s.PlayerId === p.id)?.Score}
-                        </Typography>
-                      </Chip>
-                  )
-              }
+              <Pin
+                color={
+                  submittedPlayers.includes(p.id) || roundCompleted.length !== 0
+                    ? DsColor.LimeGreen
+                    : DsColor.TagGrayBorder
+                }
+              />
+              {displayScore && roundCompleted && (
+                <Chip
+                  sx={styles.score}
+                  color={DsColor.LimeGreen}
+                  borderColor={DsColor.Black}
+                >
+                  <Typography>
+                    +{roundCompleted.find((s) => s.PlayerId === p.id)?.Score}
+                  </Typography>
+                </Chip>
+              )}
             </Chip>
           ))}
         </Box>
@@ -124,33 +156,31 @@ const QuestionsContext = () => {
     <Box sx={styles.container}>
       <Box sx={styles.logoWrapper}>
         <Logo sx={styles.logo} />
-        <Panel sx={styles.logoPanel} color={DsColor.Black} backgroundColor={DsColor.HotPink}>
-          <Typography>
-            KTORY DEBIL TO POWIEDZIAL
-          </Typography>
+        <Panel
+          sx={styles.logoPanel}
+          color={DsColor.Black}
+          backgroundColor={DsColor.HotPink}
+        >
+          <Typography>KTORY DEBIL TO POWIEDZIAL</Typography>
         </Panel>
       </Box>
       <Box sx={styles.questionsContainer}>
-      {
-        <LoadingScreen isLoading={isLoading} />
-      }
-      {(!gameCompleted && currentQuestion && !isLoading) && (
-        <Box sx={styles.wrapper}>
-          <Question question={currentQuestion} displayScore={displayScore} />
-          <Box sx={styles.usersBox}>
-            <Panel
-              sx={styles.usersPanel}
-              color={DsColor.LimeGreen}
-              backgroundColor={DsColor.White}
-            >
-              {PlayersState}
-            </Panel>
+        {<LoadingScreen isLoading={isLoading} />}
+        {!gameCompleted && currentQuestion && !isLoading && (
+          <Box sx={styles.wrapper}>
+            <Question question={currentQuestion} displayScore={displayScore} />
+            <Box sx={styles.usersBox}>
+              <Panel
+                sx={styles.usersPanel}
+                color={DsColor.LimeGreen}
+                backgroundColor={DsColor.White}
+              >
+                {PlayersState}
+              </Panel>
+            </Box>
           </Box>
-        </Box>
-      )}
-      {
-        gameCompleted && <Results />
-      }
+        )}
+        {gameCompleted && <Results />}
       </Box>
     </Box>
   );

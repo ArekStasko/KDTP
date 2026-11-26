@@ -1,5 +1,5 @@
 import { DsColor } from "./ds/color.ts";
-import {Animations} from "./ds/animations/animations.ts";
+import { Animations } from "./ds/animations/animations.ts";
 
 const app = {
   minHeight: "100vh",

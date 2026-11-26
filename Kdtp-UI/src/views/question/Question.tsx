@@ -6,7 +6,7 @@ import { DsColor } from "../../ds/color.ts";
 
 export type QuestionProps = {
   question: QuestionSet;
-  displayScore: boolean
+  displayScore: boolean;
 };
 
 const colors = [
@@ -29,7 +29,7 @@ export const Question = ({ question, displayScore }: QuestionProps) => {
       <Box sx={styles.answersBox}>
         {question.answers.map((answer, i) => (
           <Panel
-              key={answer.id}
+            key={answer.id}
             sx={styles.answer(i, displayScore)}
             backgroundColor={DsColor.White}
             color={colors[i]}

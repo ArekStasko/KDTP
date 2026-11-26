@@ -9,9 +9,9 @@ import {
   type SubmitAnswer,
   useSubmitAnswerMutation,
 } from "../../api/RTK/Game.ts";
-import {useEffect, useState} from "react";
-import {Submitted} from "./submitted/Submitted.tsx";
-import {Animations} from "../../ds/animations/animations.ts";
+import { useEffect, useState } from "react";
+import { Submitted } from "./submitted/Submitted.tsx";
+import { Animations } from "../../ds/animations/animations.ts";
 
 export type UserAnswersProps = {
   questionSet: QuestionSet;
@@ -36,10 +36,10 @@ const colors = [
 ];
 
 export const UserAnswers = ({ questionSet }: UserAnswersProps) => {
-  const [submitAnswer] = useSubmitAnswerMutation()
+  const [submitAnswer] = useSubmitAnswerMutation();
   const [submitted, setSubmitted] = useState<boolean>();
 
-  useEffect(() => setSubmitted(false), [questionSet])
+  useEffect(() => setSubmitted(false), [questionSet]);
 
   const onSubmitAnswer = async (answer: Answer) => {
     const playerId = getPlayerId();
@@ -50,32 +50,31 @@ export const UserAnswers = ({ questionSet }: UserAnswersProps) => {
     await submitAnswer(request);
     setTimeout(() => {
       setSubmitted(true);
-    }, 1000)
+    }, 1000);
   };
 
   return (
     <Box sx={styles.answersBox}>
-      {
-        submitted && (
-            <Submitted />
-          )
-      }
-      {!submitted && questionSet.answers.map((answer, index) => (
-        <ButtonDs
+      {submitted && <Submitted />}
+      {!submitted &&
+        questionSet.answers.map((answer, index) => (
+          <ButtonDs
             key={answer.id}
-          sx={{
-            color: DsColor.Black,
-            animation: submitted ? Animations.cartoonSlideOut : Animations.cartoonSlideIn,
-            animationDelay: `${0.15 + index * 0.12}s`,
-        }}
-          disabled={false}
-          color={colors[index]}
-          backgroundColor={backgroundColors[index]}
-          onClick={() => onSubmitAnswer(answer)}
-        >
-          {answer.text}
-        </ButtonDs>
-      ))}
+            sx={{
+              color: DsColor.Black,
+              animation: submitted
+                ? Animations.cartoonSlideOut
+                : Animations.cartoonSlideIn,
+              animationDelay: `${0.15 + index * 0.12}s`,
+            }}
+            disabled={false}
+            color={colors[index]}
+            backgroundColor={backgroundColors[index]}
+            onClick={() => onSubmitAnswer(answer)}
+          >
+            {answer.text}
+          </ButtonDs>
+        ))}
     </Box>
   );
 };

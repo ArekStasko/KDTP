@@ -11,12 +11,8 @@ const container = (color: DsColor, top?: boolean) => ({
   overflow: "hidden",
   p: 1,
   backgroundColor: color,
-  borderBottom: top
-      ? `3px solid ${DsColor.Black}`
-      : "none",
-  borderTop: top
-      ? "none"
-      : `3px solid ${DsColor.Black}`,
+  borderBottom: top ? `3px solid ${DsColor.Black}` : "none",
+  borderTop: top ? "none" : `3px solid ${DsColor.Black}`,
 });
 
 const track = (top?: boolean) => ({

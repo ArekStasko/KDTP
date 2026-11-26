@@ -1,18 +1,22 @@
-import {Box} from "@mui/material";
-import {useGetPlayersQuery, useGetQuestionsSetQuery} from "../../api/RTK/Game.ts";
+import { Box } from "@mui/material";
+import {
+  useGetPlayersQuery,
+  useGetQuestionsSetQuery,
+} from "../../api/RTK/Game.ts";
 import { useEffect, useState } from "react";
 import type { QuestionSet } from "../../api/models/QuestionSet.ts";
 import { UserAnswers } from "./userAnswers.tsx";
 import styles from "./styles.ts";
-import {useEvent} from "../../common/eventContext/eventContext.tsx";
-import {LoadingScreen} from "../../common/loadingScreen/LoadingScreen.tsx";
-import {Logo} from "../../common/logo/Logo.tsx";
-import {GameCompleted} from "./gameCompleted/GameCompleted.tsx";
-import {getPlayerId} from "../../api/services/cookieService.ts";
+import { useEvent } from "../../common/eventContext/eventContext.tsx";
+import { LoadingScreen } from "../../common/loadingScreen/LoadingScreen.tsx";
+import { Logo } from "../../common/logo/Logo.tsx";
+import { GameCompleted } from "./gameCompleted/GameCompleted.tsx";
+import { getPlayerId } from "../../api/services/cookieService.ts";
 
 const UserAnswersContext = () => {
   const playerId = getPlayerId();
-  const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } = useEvent();
+  const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } =
+    useEvent();
   const { data: players, refetch } = useGetPlayersQuery();
   const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
@@ -21,7 +25,7 @@ const UserAnswersContext = () => {
   );
 
   useEffect(() => {
-    if(gameCompleted) refetch();
+    if (gameCompleted) refetch();
   }, [gameCompleted]);
 
   useEffect(() => {
@@ -32,10 +36,17 @@ const UserAnswersContext = () => {
   }, [questionsSet]);
 
   useEffect(() => {
-    if(!questionsSet || !currentQuestion || !players || roundCompleted.length !== players.length) return;
-    const currentQuestionIndex = questionsSet.findIndex(q => q.question.id === currentQuestion.question.id);
-    if(currentQuestionIndex == questionsSet.length-1)
-    {
+    if (
+      !questionsSet ||
+      !currentQuestion ||
+      !players ||
+      roundCompleted.length !== players.length
+    )
+      return;
+    const currentQuestionIndex = questionsSet.findIndex(
+      (q) => q.question.id === currentQuestion.question.id,
+    );
+    if (currentQuestionIndex == questionsSet.length - 1) {
       setTimeout(() => {
         setGameCompleted(true);
       }, 5000);
@@ -44,7 +55,7 @@ const UserAnswersContext = () => {
     setTimeout(() => {
       clearSubmittedPlayers();
       clearRoundCompleted();
-      setCurrentQuestion(questionsSet[currentQuestionIndex+1]);
+      setCurrentQuestion(questionsSet[currentQuestionIndex + 1]);
     }, 6000);
   }, [roundCompleted]);
 
@@ -54,11 +65,13 @@ const UserAnswersContext = () => {
         <Logo sx={styles.logo} />
       </Box>
       <Box sx={styles.answersContainer}>
-      {
-        <LoadingScreen isLoading={isLoading} />
-      }
-      {(!gameCompleted && currentQuestion && !isLoading) && <UserAnswers questionSet={currentQuestion} />}
-        {players && players.length > 0 && gameCompleted && <GameCompleted player={players.find(p => p.id === playerId)} />}
+        {<LoadingScreen isLoading={isLoading} />}
+        {!gameCompleted && currentQuestion && !isLoading && (
+          <UserAnswers questionSet={currentQuestion} />
+        )}
+        {players && players.length > 0 && gameCompleted && (
+          <GameCompleted player={players.find((p) => p.id === playerId)} />
+        )}
       </Box>
     </Box>
   );

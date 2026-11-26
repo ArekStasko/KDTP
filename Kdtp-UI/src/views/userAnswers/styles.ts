@@ -1,11 +1,11 @@
-import {Animations} from "../../ds/animations/animations.ts";
+import { Animations } from "../../ds/animations/animations.ts";
 
 const container = {
-  display: 'flex',
-  flexDirection: 'column',
-  width: '100%',
-  height: '100%',
-  pt: 10
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  height: "100%",
+  pt: 10,
 };
 
 const answersContainer = {
@@ -14,7 +14,7 @@ const answersContainer = {
   display: "flex",
   justifyContent: "center",
   alignItems: "center",
-}
+};
 
 const answersBox = {
   display: "flex",
@@ -25,9 +25,9 @@ const answersBox = {
 };
 
 const logoWrapper = {
-  display: 'flex',
+  display: "flex",
   alignItems: "center",
-}
+};
 
 const logo = {
   display: "block",
@@ -40,12 +40,12 @@ const logo = {
   "@media (prefers-reduced-motion: reduce)": {
     animation: "none",
   },
-}
+};
 
 export default {
   container,
   answersBox,
   answersContainer,
   logoWrapper,
-  logo
+  logo,
 };
