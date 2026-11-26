@@ -1,39 +1,44 @@
 import {Panel} from "../../../ds/components/panel/Panel.tsx";
-import styles from "../../userForm/styles.ts";
 import {DsColor} from "../../../ds/color.ts";
 import {Avatar} from "../../../ds/components/avatar/Avatar.tsx";
 import gary from "../../../ds/avatars/gary.png";
 import {Box, Typography} from "@mui/material";
+import styles from "./styles.ts";
+import type {Player} from "../../../api/models/Player.ts";
 import {Chip} from "../../../ds/components/chip/Chip.tsx";
-import {Loading} from "../../../ds/components/loading/Loading.tsx";
 
+export type PlayerProps = {
+    player?: Player
+}
 
-export const GamesCompleted = () => {
+export const GameCompleted = ({player}: PlayerProps) => {
+
+    if(!player) return;
 
     return(
         <Panel
-            sx={styles.userCreatedPanel}
+            sx={styles.container}
             color={DsColor.HotPink}
             backgroundColor={DsColor.White}
         >
+            <Box sx={styles.avatarWrapper}>
             <Avatar
                 src={gary}
                 color={DsColor.LimeGreen}
                 borderColor={DsColor.Black}
             />
-            <Box sx={styles.userSubtitle}>
-                <Typography variant="h5">Podales odpowiedz !</Typography>
+                <Typography variant="h5">{player.username}</Typography>
             </Box>
-            <Chip
-                color={DsColor.Cyan}
-                sx={styles.gameBeginChip}
-                borderColor={DsColor.Black}
-            >
-                <Typography variant="h6">Czekamy na koniec rundy</Typography>
-                <Loading isLoading={true} />
-            </Chip>
+                <Chip
+                    color={DsColor.Cyan}
+                    sx={styles.gameCompletedChip}
+                    borderColor={DsColor.Black}
+                >
+                    <Typography variant="h6">Twoj wynik too...</Typography>
+                    <Typography variant="h5">{player.score}</Typography>
+                </Chip>
             <Typography>
-                Nie zamykaj tej strony.
+                Mozesz zamknac strone.
             </Typography>
         </Panel>
     )

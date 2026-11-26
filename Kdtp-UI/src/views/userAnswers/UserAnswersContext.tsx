@@ -7,9 +7,11 @@ import styles from "./styles.ts";
 import {useEvent} from "../../common/eventContext/eventContext.tsx";
 import {LoadingScreen} from "../../common/loadingScreen/LoadingScreen.tsx";
 import {Logo} from "../../common/logo/Logo.tsx";
-import {GamesCompleted} from "./gameCompleted/GameCompleted.tsx";
+import {GameCompleted} from "./gameCompleted/GameCompleted.tsx";
+import {getPlayerId} from "../../api/services/cookieService.ts";
 
 const UserAnswersContext = () => {
+  const playerId = getPlayerId();
   const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } = useEvent();
   const { data: players, refetch } = useGetPlayersQuery();
   const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
@@ -56,7 +58,7 @@ const UserAnswersContext = () => {
         <LoadingScreen isLoading={isLoading} />
       }
       {(!gameCompleted && currentQuestion && !isLoading) && <UserAnswers questionSet={currentQuestion} />}
-        {gameCompleted && <GamesCompleted />}
+        {players && players.length > 0 && gameCompleted && <GameCompleted player={players.find(p => p.id === playerId)} />}
       </Box>
     </Box>
   );
