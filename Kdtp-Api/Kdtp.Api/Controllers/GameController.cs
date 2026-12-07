@@ -32,4 +32,9 @@ public class GameController(IGameService gameService) : ControllerBase
     [HttpPost("session")]
     public async Task CreateSession()
         => await gameService.CreateSession();
+
+    [HttpGet("session/{id}")]
+    public bool ValidateSession(string id)
+        => gameService.IsSessionValid(id);
+    
 }

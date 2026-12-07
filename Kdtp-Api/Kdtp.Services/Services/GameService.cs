@@ -30,6 +30,17 @@ public class GameService(IGameState gameState, IRealtimeNotifier realtimeNotifie
         await realtimeNotifier.GameStartedAsync(gameState.Session);
     }
 
+    public bool IsSessionValid(string id)
+    {
+        Guid sessionId;
+        lock (gameState.SyncRoot)
+        {
+            sessionId = gameState.Session.Id;
+        }
+        
+        return id == sessionId.ToString();
+    }
+
     public async Task<Player> JoinAsync(string username)
     {
         if (string.IsNullOrWhiteSpace(username))

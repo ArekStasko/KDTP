@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Kdtp.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6bf9de98fda8e95160e552f50589b74027b5fbbb")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6942de2b152b1aa1eae0ff40fe5c0e3cd48eb469")]
 [assembly: System.Reflection.AssemblyProductAttribute("Kdtp.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Kdtp.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
