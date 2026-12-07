@@ -41,6 +41,16 @@ public class GameService(IGameState gameState, IRealtimeNotifier realtimeNotifie
         return id == sessionId.ToString();
     }
 
+    public void DeleteSession(string id)
+    {
+        lock (gameState.SyncRoot)
+        {
+            gameState.Session = null;
+            gameState.Players.Clear();
+            gameState.Status = null;
+        }
+    }
+
     public async Task<Player> JoinAsync(string username)
     {
         if (string.IsNullOrWhiteSpace(username))

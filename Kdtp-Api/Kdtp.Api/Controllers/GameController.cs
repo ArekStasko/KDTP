@@ -36,5 +36,8 @@ public class GameController(IGameService gameService) : ControllerBase
     [HttpGet("session/{id}")]
     public bool ValidateSession(string id)
         => gameService.IsSessionValid(id);
-    
+
+    [HttpDelete("session/{id}")]
+    public void DeleteSession(string id)
+        => gameService.DeleteSession(id);
 }

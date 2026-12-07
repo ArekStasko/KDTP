@@ -6,9 +6,9 @@ public interface IGameState
 {
     List<Player> Players { get; set; }
 
-    GameStatus Status { get; set; }
+    GameStatus? Status { get; set; }
 
-    public ISession Session { get; set; }
+    public ISession? Session { get; set; }
     
     object SyncRoot { get; }
 }
