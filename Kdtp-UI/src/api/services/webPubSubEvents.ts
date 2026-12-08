@@ -11,7 +11,7 @@ export interface PlayerJoinedEvent {
 
 export interface SessionStartedEvent {
   type: "GameStarted";
-  sessionId: string;
+  session: string;
 }
 
 export interface RoundCompletedEvent {

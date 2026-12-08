@@ -73,10 +73,10 @@ export const App = () => {
 
   const handleSessionStarted = useCallback((event: SessionStartedEvent) => {
     if (isMobile()) {
-      navigate(`/user/${event.sessionId}`);
+      navigate(`/user/${event.session}`);
       return;
     }
-    navigate(`/session/${event.sessionId}`);
+    navigate(`/session/${event.session}`);
   }, []);
 
   const handleRoundCompleted = useCallback((event: RoundCompletedEvent) => {
