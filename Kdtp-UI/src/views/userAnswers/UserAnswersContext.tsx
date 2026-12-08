@@ -1,7 +1,7 @@
 import { Box } from "@mui/material";
 import {
   useGetPlayersQuery,
-  useGetQuestionsSetQuery,
+  useGetQuestionsSetQuery, useValidateSessionQuery,
 } from "../../api/RTK/Game.ts";
 import { useEffect, useState } from "react";
 import type { QuestionSet } from "../../api/models/QuestionSet.ts";
@@ -12,11 +12,17 @@ import { LoadingScreen } from "../../common/loadingScreen/LoadingScreen.tsx";
 import { Logo } from "../../common/logo/Logo.tsx";
 import { GameCompleted } from "./gameCompleted/GameCompleted.tsx";
 import { getPlayerId } from "../../api/services/cookieService.ts";
+import {useNavigate, useParams } from "react-router";
+import RoutingPaths from "../../routing/routingConstants.ts";
 
 const UserAnswersContext = () => {
+  console.log("MOUNT")
   const playerId = getPlayerId();
+  const navigate = useNavigate();
+  const {id} = useParams();
   const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } =
     useEvent();
+  const { data: isSessionValid } = useValidateSessionQuery(id!);
   const { data: players, refetch } = useGetPlayersQuery();
   const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
@@ -25,8 +31,9 @@ const UserAnswersContext = () => {
   );
 
   useEffect(() => {
+    if(!isSessionValid) navigate(RoutingPaths.dashboard)
     if (gameCompleted) refetch();
-  }, [gameCompleted]);
+  }, [gameCompleted, isSessionValid]);
 
   useEffect(() => {
     if (questionsSet && questionsSet.length > 0) {

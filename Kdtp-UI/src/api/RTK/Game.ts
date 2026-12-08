@@ -36,6 +36,9 @@ export const GameApi = kdtpApi.injectEndpoints({
         body,
       }),
     }),
+    validateSession: build.query<boolean, string>({
+      query: (session) => `game/session/${session}`,
+    }),
     submitAnswer: build.mutation<void, SubmitAnswer>({
       query: (body) => ({
         url: "answers/",
@@ -53,4 +56,5 @@ export const {
   useJoinPlayerMutation,
   useCreateSessionMutation,
   useSubmitAnswerMutation,
+    useValidateSessionQuery
 } = GameApi;
