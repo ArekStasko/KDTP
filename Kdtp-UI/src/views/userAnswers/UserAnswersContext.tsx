@@ -22,7 +22,7 @@ const UserAnswersContext = () => {
   const {id} = useParams();
   const { roundCompleted, clearSubmittedPlayers, clearRoundCompleted } =
     useEvent();
-  const { data: isSessionValid } = useValidateSessionQuery(id!);
+  const { data: isSessionValid, isLoading: validatingSession } = useValidateSessionQuery(id!);
   const { data: players, refetch } = useGetPlayersQuery();
   const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
@@ -31,9 +31,13 @@ const UserAnswersContext = () => {
   );
 
   useEffect(() => {
+    if(!validatingSession) return;
     if(!isSessionValid) navigate(RoutingPaths.dashboard)
+  }, [isSessionValid, validatingSession]);
+
+  useEffect(() => {
     if (gameCompleted) refetch();
-  }, [gameCompleted, isSessionValid]);
+  }, [gameCompleted]);
 
   useEffect(() => {
     if (questionsSet && questionsSet.length > 0) {
