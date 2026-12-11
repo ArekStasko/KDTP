@@ -16,7 +16,6 @@ import {useNavigate, useParams } from "react-router";
 import RoutingPaths from "../../routing/routingConstants.ts";
 
 const UserAnswersContext = () => {
-  console.log("MOUNT")
   const playerId = getPlayerId();
   const navigate = useNavigate();
   const {id} = useParams();
@@ -24,14 +23,14 @@ const UserAnswersContext = () => {
     useEvent();
   const { data: isSessionValid, isLoading: validatingSession } = useValidateSessionQuery(id!);
   const { data: players, refetch } = useGetPlayersQuery();
-  const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
+  const { data: questionSetsWithSession, isLoading } = useGetQuestionsSetQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
   const [currentQuestion, setCurrentQuestion] = useState<QuestionSet | null>(
     null,
   );
 
   useEffect(() => {
-    if(!validatingSession) return;
+    if(validatingSession) return;
     if(!isSessionValid) navigate(RoutingPaths.dashboard)
   }, [isSessionValid, validatingSession]);
 
@@ -40,24 +39,28 @@ const UserAnswersContext = () => {
   }, [gameCompleted]);
 
   useEffect(() => {
-    if (questionsSet && questionsSet.length > 0) {
-      const questionSet = questionsSet[0];
-      setCurrentQuestion(questionSet);
+    if (questionSetsWithSession) {
+      const questionSet =
+          questionSetsWithSession.questionSets.find(q => q.question.id === questionSetsWithSession.currentQuestionSet);
+      setCurrentQuestion(questionSet!);
     }
-  }, [questionsSet]);
+  }, [questionSetsWithSession]);
 
   useEffect(() => {
     if (
-      !questionsSet ||
+      !questionSetsWithSession ||
       !currentQuestion ||
       !players ||
       roundCompleted.length !== players.length
     )
       return;
-    const currentQuestionIndex = questionsSet.findIndex(
+
+    const questionSets = questionSetsWithSession.questionSets;
+
+    const currentQuestionIndex = questionSets.findIndex(
       (q) => q.question.id === currentQuestion.question.id,
     );
-    if (currentQuestionIndex == questionsSet.length - 1) {
+    if (currentQuestionIndex == questionSets.length - 1) {
       setTimeout(() => {
         setGameCompleted(true);
       }, 5000);
@@ -66,7 +69,7 @@ const UserAnswersContext = () => {
     setTimeout(() => {
       clearSubmittedPlayers();
       clearRoundCompleted();
-      setCurrentQuestion(questionsSet[currentQuestionIndex + 1]);
+      setCurrentQuestion(questionSets[currentQuestionIndex + 1]);
     }, 6000);
   }, [roundCompleted]);
 

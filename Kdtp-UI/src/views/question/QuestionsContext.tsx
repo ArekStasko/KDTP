@@ -48,7 +48,7 @@ const QuestionsContext = () => {
   const navigate = useNavigate();
   const {id} = useParams();
   const { data: isSessionValid, isLoading: validatingSession } = useValidateSessionQuery(id!);
-  const { data: questionsSet, isLoading } = useGetQuestionsSetQuery();
+  const { data: questionSetsWithSession, isLoading } = useGetQuestionsSetQuery();
   const { data: players, refetch } = useGetPlayersQuery();
   const [gameCompleted, setGameCompleted] = useState(false);
   const [displayScore, setDisplayScore] = useState(false);
@@ -57,7 +57,7 @@ const QuestionsContext = () => {
   );
 
   useEffect(() => {
-    if(!validatingSession) return;
+    if(validatingSession) return;
     if(!isSessionValid) navigate(RoutingPaths.dashboard)
   }, [isSessionValid, validatingSession]);
 
@@ -66,24 +66,28 @@ const QuestionsContext = () => {
   }, [gameCompleted]);
 
   useEffect(() => {
-    if (questionsSet && questionsSet.length > 0) {
-      const questionSet = questionsSet[0];
-      setCurrentQuestion(questionSet);
+    if (questionSetsWithSession) {
+      const questionSet =
+          questionSetsWithSession.questionSets.find(q => q.question.id === questionSetsWithSession.currentQuestionSet);
+      setCurrentQuestion(questionSet!);
     }
-  }, [questionsSet]);
+  }, [questionSetsWithSession]);
 
   useEffect(() => {
     if (
-      !questionsSet ||
+      !questionSetsWithSession ||
       !currentQuestion ||
       !players ||
       roundCompleted.length !== players.length
     )
       return;
-    const currentQuestionIndex = questionsSet.findIndex(
-      (q) => q.question.id === currentQuestion.question.id,
+
+    const questionSets = questionSetsWithSession.questionSets;
+
+    const currentQuestionIndex = questionSets.findIndex(
+        (q) => q.question.id === currentQuestion.question.id,
     );
-    if (currentQuestionIndex == questionsSet.length - 1) {
+    if (currentQuestionIndex == questionSets.length - 1) {
       setTimeout(() => {
         setDisplayScore(true);
       }, 1000);
@@ -100,7 +104,7 @@ const QuestionsContext = () => {
       clearSubmittedPlayers();
       clearRoundCompleted();
       setDisplayScore(false);
-      setCurrentQuestion(questionsSet[currentQuestionIndex + 1]);
+      setCurrentQuestion(questionSets[currentQuestionIndex + 1]);
     }, 5000);
   }, [roundCompleted]);
 

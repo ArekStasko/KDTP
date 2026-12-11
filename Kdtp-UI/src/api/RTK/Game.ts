@@ -1,7 +1,7 @@
 import kdtpApi from "../KdtpApi.ts";
 import type { Player } from "../models/Player.ts";
-import type { QuestionSet } from "../models/QuestionSet.ts";
 import type { Answer } from "../models/Answer.ts";
+import type {QuestionSetWithSession} from "../models/QuestionSetWithSession.ts";
 
 export type JoinGame = {
   Username: string;
@@ -18,7 +18,7 @@ export const GameApi = kdtpApi.injectEndpoints({
       query: () => "game/players",
       providesTags: ["Players"],
     }),
-    getQuestionsSet: build.query<QuestionSet[], void>({
+    getQuestionsSet: build.query<QuestionSetWithSession, void>({
       query: () => "game/questions-set",
     }),
     joinPlayer: build.mutation<Player, JoinGame>({
