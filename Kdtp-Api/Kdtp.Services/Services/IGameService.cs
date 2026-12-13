@@ -9,5 +9,5 @@ public interface IGameService
     bool IsSessionValid(string id);
     void DeleteSession(string id);
     Task<Player> JoinAsync(string username);
-    Task<List<QuestionSet>> GetQuestionSetsAsync();
+    Task<QuestionSetWithSession> GetQuestionSetsAsync();
 }
