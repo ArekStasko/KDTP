@@ -30,12 +30,20 @@ public class AnswerService(IGameState gameState, IRealtimeNotifier realtimeNotif
                         PlayerId = p.Id,
                         Score = p.LastSubmittedAnswer ? singlePoints : 0
                     });
-                    
-                    if(p.LastSubmittedAnswer)
+
+                    if (p.LastSubmittedAnswer)
                         p.Score += singlePoints;
                     
                     p.HasSubmittedAnswer = false;
                 });
+                
+                var nextQuestion = gameState.QuestionSets?
+                    .SkipWhile(q => q.Question.Id != gameState.CurrentQuestionSetId)
+                    .Skip(1)
+                    .FirstOrDefault();
+                        
+                if (nextQuestion is not null)
+                    gameState.CurrentQuestionSetId = nextQuestion.Question.Id;
             }
         }
         

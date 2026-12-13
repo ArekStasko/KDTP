@@ -1,5 +1,5 @@
-import {DsColor} from "../../ds/color.ts";
-import {Animations} from "../../ds/animations/animations.ts";
+import { DsColor } from "../../ds/color.ts";
+import { Animations } from "../../ds/animations/animations.ts";
 
 const container = {
   position: "relative",
@@ -25,23 +25,23 @@ const content = {
 };
 
 const logoWrapper = {
-  display: 'flex',
+  display: "flex",
   flexDirection: "column",
   justifyContent: "space-evenly",
   alignItems: "center",
-}
+};
 
 const logoPanel = {
   width: "fit-content",
   color: DsColor.White,
-  borderRadius: '10px',
+  borderRadius: "10px",
   transform: "rotate(-3deg)",
   transformOrigin: "center center",
   willChange: "transform",
   "@media (prefers-reduced-motion: reduce)": {
     animation: "none",
   },
-}
+};
 
 const logo = {
   display: "block",
@@ -54,7 +54,7 @@ const logo = {
   "@media (prefers-reduced-motion: reduce)": {
     animation: "none",
   },
-}
+};
 
 export default {
   container,

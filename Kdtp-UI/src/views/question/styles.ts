@@ -1,12 +1,20 @@
-import {Animations} from "../../ds/animations/animations.ts";
+import { Animations } from "../../ds/animations/animations.ts";
+import { DsColor } from "../../ds/color.ts";
 
 const container = {
+  display: "flex",
+  flexDirection: "column",
+  width: "100%",
+  height: "90%",
+};
+
+const questionsContainer = {
   width: "100%",
   height: "100%",
   display: "flex",
   alignItems: "flex-start",
   justifyContent: "center",
-  pt: 40,
+  pt: 10,
 };
 
 const wrapper = {
@@ -39,12 +47,14 @@ const answersBox = {
   display: "flex",
 };
 
-const answer = (index: number, displayScore: boolean)=> ({
+const answer = (index: number, displayScore: boolean) => ({
   width: "90%",
   p: 5,
   m: 1,
 
-  animation: displayScore ? Animations.cartoonSlideOut : Animations.cartoonSlideIn,
+  animation: displayScore
+    ? Animations.cartoonSlideOut
+    : Animations.cartoonSlideIn,
   animationDelay: `${0.15 + index * 0.12}s`,
 });
 
@@ -81,11 +91,12 @@ const usersChip = {
 };
 
 const userChip = {
-  position: 'relative',
+  position: "relative",
   display: "flex",
   justifyContent: "space-around",
   alignItems: "center",
   p: 1,
+  mt: 1,
 };
 
 const avatar = {
@@ -101,7 +112,39 @@ const score = {
   position: "absolute",
   top: -15,
   right: -10,
-}
+};
+
+const logoWrapper = {
+  display: "flex",
+  flexDirection: "column",
+  justifyContent: "space-evenly",
+  alignItems: "center",
+};
+
+const logoPanel = {
+  width: "fit-content",
+  color: DsColor.White,
+  borderRadius: "10px",
+  transform: "rotate(-3deg)",
+  transformOrigin: "center center",
+  willChange: "transform",
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+  },
+};
+
+const logo = {
+  display: "block",
+  width: "100%",
+  maxWidth: "450px",
+  height: "auto",
+  objectFit: "contain",
+  transformOrigin: "center center",
+  animation: Animations.logoPulseRotate,
+  "@media (prefers-reduced-motion: reduce)": {
+    animation: "none",
+  },
+};
 
 export default {
   container,
@@ -116,5 +159,9 @@ export default {
   usersChip,
   userChip,
   avatar,
-  score
+  score,
+  logoWrapper,
+  logoPanel,
+  logo,
+  questionsContainer,
 };

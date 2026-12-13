@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Kdtp.Persistance")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+53fe22d6ae3b5c1faea5eea342d8fccf8a0c56a8")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+807e14256ec92d1dfeab93c6fb4971b205660c52")]
 [assembly: System.Reflection.AssemblyProductAttribute("Kdtp.Persistance")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Kdtp.Persistance")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

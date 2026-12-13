@@ -30,6 +30,31 @@ public class GameService(IGameState gameState, IRealtimeNotifier realtimeNotifie
         await realtimeNotifier.GameStartedAsync(gameState.Session);
     }
 
+    public bool IsSessionValid(string id)
+    {
+        Guid sessionId;
+        lock (gameState.SyncRoot)
+        {
+            if (gameState.Session == null)
+            {
+                return false;
+            }
+            sessionId = gameState.Session.Id;
+        }
+        
+        return id == sessionId.ToString();
+    }
+
+    public void DeleteSession(string id)
+    {
+        lock (gameState.SyncRoot)
+        {
+            gameState.Session = null;
+            gameState.Players.Clear();
+            gameState.Status = null;
+        }
+    }
+
     public async Task<Player> JoinAsync(string username)
     {
         if (string.IsNullOrWhiteSpace(username))
@@ -79,8 +104,31 @@ public class GameService(IGameState gameState, IRealtimeNotifier realtimeNotifie
         return ClonePlayer(player);
     }
 
-    public async Task<List<QuestionSet>> GetQuestionSetsAsync()
-        => await repository.GetQuestionsSetAsync();
+    public async Task<QuestionSetWithSession> GetQuestionSetsAsync()
+    {
+        var result = new QuestionSetWithSession();
+        lock (gameState.SyncRoot)
+        {
+            if (gameState.QuestionSets != null)
+            {
+                result.questionSets = gameState.QuestionSets;
+                result.currentQuestionSet = gameState.CurrentQuestionSetId;
+                return result;
+            }
+        }
+        var questionSets = await repository.GetQuestionsSetAsync();
+        
+        lock (gameState.SyncRoot)
+        {
+            gameState.QuestionSets = questionSets;
+            gameState.CurrentQuestionSetId = questionSets.FirstOrDefault().Question.Id;
+        }
+        
+        result.questionSets = questionSets;
+        result.currentQuestionSet = questionSets.FirstOrDefault().Question.Id;
+        
+        return result;
+    }
 
     private static Player ClonePlayer(Player player) => new()
     {
